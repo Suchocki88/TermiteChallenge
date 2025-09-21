@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Termite-Inspired Building Challenge - Standards Alignment</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            background-color: #f8f9fa;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #d63031, #fd79a8);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 2.2em;
+        }
+        
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .activity-overview {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .overview-item {
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            border-left: 4px solid #fd79a8;
+        }
+        
+        .overview-label {
+            font-weight: bold;
+            color: #d63031;
+            margin-bottom: 5px;
+        }
+        
+        .selector-container {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .state-selector {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            background-color: white;
+            margin-bottom: 20px;
+        }
+        
+        .state-selector:focus {
+            outline: none;
+            border-color: #fd79a8;
+        }
+        
+        .standards-display {
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 20px;
+            min-height: 200px;
+            white-space: pre-wrap;
+            font-family: inherit;
+            line-height: 1.6;
+        }
+        
+        .standards-title {
+            font-weight: bold;
+            color: #d63031;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+        
+        .standard-item {
+            background: white;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #fd79a8;
+        }
+        
+        .standard-code {
+            font-weight: bold;
+            color: #d63031;
+            margin-bottom: 5px;
+        }
+        
+        .standard-description {
+            margin-bottom: 10px;
+        }
+        
+        .alignment-note {
+            font-style: italic;
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        .coverage-badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        .full-coverage {
+            background-color: #00b894;
+            color: white;
+        }
+        
+        .partial-coverage {
+            background-color: #fdcb6e;
+            color: #2d3436;
+        }
+        
+        .related-coverage {
+            background-color: #6c5ce7;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Termite-Inspired Building Challenge</h1>
+        <p>Standards Alignment Tool for Passive Solar Architecture Design</p>
+    </div>
+
+    <div class="activity-overview">
+        <h2>Activity Overview</h2>
+        <p>Students design buildings inspired by termite mound cooling strategies while creating scoring criteria for engineering challenges. This modular activity combines biomimicry, passive solar architecture, and authentic game design thinking.</p>
+        
+        <div class="overview-grid">
+            <div class="overview-item">
+                <div class="overview-label">Grade Level</div>
+                High School (9-12)
+            </div>
+            <div class="overview-item">
+                <div class="overview-label">Duration</div>
+                1-4 class periods (modular)
+            </div>
+            <div class="overview-item">
+                <div class="overview-label">Subject Areas</div>
+                Earth/Environmental Science, Engineering, Physics
+            </div>
+            <div class="overview-item">
+                <div class="overview-label">Key Concepts</div>
+                Passive solar design, biomimicry, thermal regulation, engineering design process
+            </div>
+        </div>
+    </div>
+
+    <div class="selector-container">
+        <h2>Select Your State Standards</h2>
+        <p>Choose your state from the dropdown menu below to see how this activity aligns with your science standards:</p>
+        
+        <select class="state-selector" id="stateSelector" onchange="showStandards()">
+            <option value="">-- Select Your State --</option>
+            <option value="mississippi">Mississippi</option>
+            <option value="ngss">NGSS States (Multi-State)</option>
+            <option value="texas">Texas (TEKS)</option>
+            <option value="california">California</option>
+            <option value="florida">Florida</option>
+            <option value="newyork">New York</option>
+            <option value="virginia">Virginia</option>
+            <option value="northcarolina">North Carolina</option>
+            <option value="georgia">Georgia</option>
+            <option value="ohio">Ohio</option>
+        </select>
+        
+        <div id="standardsDisplay" class="standards-display">
+            Please select a state to view aligned standards.
+        </div>
+    </div>
+
+    <script>
+        const standardsData = {
+            mississippi: {
+                title: "Mississippi Science Standards",
+                standards: [
+                    {
+                        code: "ESS.3.2",
+                        description: "Use an engineering design process to explore the concepts of passive solar architecture to design a structure that best utilizes solar incidence.",
+                        alignment: "Students design buildings that optimize solar energy use through passive cooling strategies inspired by termite mounds. The engineering design process includes iterative design, testing, and rule creation.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "ESS.2.1",
+                        description: "Develop and use models to illustrate how energy from Earth's interior and surface impact Earth's systems.",
+                        alignment: "Activity explores how Earth's thermal properties (underground temperature stability) can be utilized in building design, connecting to geothermal energy concepts.",
+                        coverage: "partial"
+                    },
+                    {
+                        code: "ETS.1.1",
+                        description: "Analyze a major global challenge to specify qualitative and quantitative criteria and constraints for solutions that account for societal needs and wants.",
+                        alignment: "Students analyze building cooling challenges in hot climates and develop criteria for evaluating design solutions that balance multiple stakeholder needs.",
+                        coverage: "full"
+                    }
+                ]
+            },
+            ngss: {
+                title: "Next Generation Science Standards (NGSS)",
+                standards: [
+                    {
+                        code: "HS-ETS1-1",
+                        description: "Analyze a major global challenge to specify qualitative and quantitative criteria and constraints for solutions that account for societal needs and wants.",
+                        alignment: "Students analyze building cooling challenges and develop specific criteria for evaluating design solutions while considering multiple stakeholder needs (functionality, aesthetics, efficiency).",
+                        coverage: "full"
+                    },
+                    {
+                        code: "HS-ETS1-2",
+                        description: "Design solutions for a complex real-world problem by breaking it down into smaller, more manageable problems that can be solved through engineering.",
+                        alignment: "Students break down passive cooling into manageable design elements (ventilation, thermal mass, orientation, materials) and systematically address each component.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "HS-ETS1-3",
+                        description: "Evaluate a solution to a complex real-world problem based on prioritized criteria and trade-offs that account for a range of constraints.",
+                        alignment: "Students evaluate building designs using multiple criteria (temperature, functionality, aesthetics) and explicitly discuss trade-offs in their rule-creation process.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "HS-ESS3-3",
+                        description: "Create a computational simulation to illustrate the relationships among management of natural resources, the sustainability of human populations, and biodiversity.",
+                        alignment: "Activity connects passive building design to resource conservation and sustainable living practices, though without computational simulation component.",
+                        coverage: "partial"
+                    }
+                ]
+            },
+            texas: {
+                title: "Texas Essential Knowledge and Skills (TEKS)",
+                standards: [
+                    {
+                        code: "ENV.12.A",
+                        description: "Analyze and evaluate the economic significance and interdependence of energy sources such as renewable and non-renewable resources.",
+                        alignment: "Students explore passive solar design as an alternative to energy-intensive cooling systems, analyzing the economic and environmental benefits of renewable energy approaches.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "PHYS.6.A",
+                        description: "Investigate and demonstrate that thermal energy moves in predictable patterns from regions of higher temperature to regions of lower temperature by conduction, convection, and radiation.",
+                        alignment: "Students apply heat transfer principles (conduction, convection, radiation) in designing building ventilation systems and thermal management strategies.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "ENG.1.A",
+                        description: "Identify the design process as a method of solving problems that includes evaluating alternative solutions.",
+                        alignment: "Students use iterative design process to develop building solutions, evaluate alternatives, and create assessment criteria for engineering challenges.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "BIO.12.E",
+                        description: "Describe the flow of matter and energy through different levels of organization in living systems and between living systems and the environment.",
+                        alignment: "Students examine how termite mounds manage energy flow and apply these biological principles to human building design (biomimicry connection).",
+                        coverage: "partial"
+                    }
+                ]
+            },
+            california: {
+                title: "California Environmental Principles and Concepts",
+                standards: [
+                    {
+                        code: "EP&C.V",
+                        description: "The sustainability of human communities and ecosystems requires the responsible management of resources.",
+                        alignment: "Students explore passive building design as responsible resource management, reducing energy consumption for cooling while maintaining human comfort and functionality.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "HS-ETS1-1",
+                        description: "Analyze a major global challenge to specify qualitative and quantitative criteria and constraints for solutions.",
+                        alignment: "Students analyze climate-appropriate building design as a global challenge and develop specific, measurable criteria for evaluating solutions.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "HS-PS3-3",
+                        description: "Design, build, and refine a device that works within given constraints to convert one form of energy into another form of energy.",
+                        alignment: "Students design buildings that convert thermal energy differences into useful airflow (convection-driven ventilation systems), though not mechanical energy conversion.",
+                        coverage: "partial"
+                    }
+                ]
+            },
+            florida: {
+                title: "Florida Standards - Science",
+                standards: [
+                    {
+                        code: "SC.912.E.7.4",
+                        description: "Summarize the conditions that contribute to the climate of a geographic area, including the relationships to lakes and oceans.",
+                        alignment: "Students consider how Florida's climate conditions influence building design requirements, connecting local environmental factors to architectural solutions.",
+                        coverage: "partial"
+                    },
+                    {
+                        code: "SC.912.P.10.20",
+                        description: "Describe the measurable properties of waves and explain the relationships among wave speed, frequency, period, wavelength, and amplitude.",
+                        alignment: "Students explore thermal radiation concepts in building design, though wave properties are not the primary focus of the activity.",
+                        coverage: "related"
+                    },
+                    {
+                        code: "SC.912.N.4.1",
+                        description: "Explain how scientific knowledge and reasoning provide an empirically-based perspective on the natural world.",
+                        alignment: "Students use empirical testing data to make evidence-based decisions about building design rules and effectiveness of different strategies.",
+                        coverage: "full"
+                    }
+                ]
+            },
+            newyork: {
+                title: "New York State Learning Standards - Science",
+                standards: [
+                    {
+                        code: "HS-ETS1-1",
+                        description: "Analyze a major global challenge to specify qualitative and quantitative criteria and constraints for solutions.",
+                        alignment: "Students analyze sustainable building design challenges and develop specific criteria for evaluating solutions that balance multiple competing factors.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "HS-ESS3-2",
+                        description: "Evaluate competing design solutions for developing, managing, and utilizing energy and mineral resources based on cost-benefit ratios.",
+                        alignment: "Students evaluate passive vs. active cooling solutions, considering energy costs, implementation costs, and environmental benefits of different approaches.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "LE.1.1a",
+                        description: "Living things are composed of cells and carry out life processes of metabolism, growth, heredity, and reproduction.",
+                        alignment: "Students examine how living systems (termite colonies) solve environmental challenges and apply these biological solutions to human engineering problems.",
+                        coverage: "partial"
+                    }
+                ]
+            },
+            virginia: {
+                title: "Virginia Science Standards of Learning",
+                standards: [
+                    {
+                        code: "ES.1",
+                        description: "The student will plan and conduct investigations in which data are organized, communicated, and analyzed using various methods.",
+                        alignment: "Students collect temperature and design data, organize findings, and use analysis to create evidence-based rules for engineering challenges.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "ES.11",
+                        description: "The student will investigate and understand that solar energy drives most natural processes within the atmosphere, hydrosphere, and biosphere.",
+                        alignment: "Students explore how solar energy affects building temperatures and design passive systems to manage solar energy input for human comfort.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "T/E.1",
+                        description: "The student will demonstrate an understanding of the nature of technology and the engineering design process.",
+                        alignment: "Students use complete engineering design process including problem identification, solution design, testing, iteration, and criterion development.",
+                        coverage: "full"
+                    }
+                ]
+            },
+            northcarolina: {
+                title: "North Carolina Essential Standards - Science",
+                standards: [
+                    {
+                        code: "EEn.2.8.1",
+                        description: "Evaluate alternative energy technologies for use in North Carolina.",
+                        alignment: "Students evaluate passive solar design as an alternative energy technology appropriate for North Carolina's climate conditions and energy needs.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "EEn.2.8.2",
+                        description: "Critique conventional and sustainable agriculture and aquaculture practices in terms of their environmental impacts.",
+                        alignment: "Students examine sustainable building practices as parallel to sustainable agriculture, both requiring resource-conscious approaches to environmental challenges.",
+                        coverage: "related"
+                    },
+                    {
+                        code: "Chm.1.1.1",
+                        description: "Analyze the structure of atoms and ions in terms of protons, neutrons and electrons.",
+                        alignment: "Students explore thermal energy transfer at the molecular level when examining heat conduction, convection, and radiation in building materials.",
+                        coverage: "related"
+                    }
+                ]
+            },
+            georgia: {
+                title: "Georgia Standards of Excellence - Science",
+                standards: [
+                    {
+                        code: "SES5.c",
+                        description: "Relate the transfer of energy from the sun to weather and climate patterns.",
+                        alignment: "Students examine how solar energy transfer affects building temperatures and design systems to manage this energy transfer for human comfort.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "SPS7.c",
+                        description: "Analyze and explain the relationship between atomic structure and chemical and physical properties of matter.",
+                        alignment: "Students consider how material properties (thermal conductivity, reflectivity) relate to atomic structure when selecting building materials.",
+                        coverage: "partial"
+                    },
+                    {
+                        code: "STEM_ES_1",
+                        description: "Apply engineering design process to solve problems.",
+                        alignment: "Students use complete engineering design process including problem definition, solution generation, testing, iteration, and criteria development.",
+                        coverage: "full"
+                    }
+                ]
+            },
+            ohio: {
+                title: "Ohio Learning Standards - Science",
+                standards: [
+                    {
+                        code: "PS.EM.1",
+                        description: "The energy of electromagnetic radiation depends on the frequency of the radiation.",
+                        alignment: "Students consider how different frequencies of solar radiation (visible, infrared) affect building heating and design solutions to manage electromagnetic energy input.",
+                        coverage: "partial"
+                    },
+                    {
+                        code: "ES.ESS.5",
+                        description: "Earth's systems interact, resulting in a state of balance over time.",
+                        alignment: "Students explore how building design can work with natural systems (thermal regulation, air circulation) to achieve balance rather than fighting against environmental conditions.",
+                        coverage: "full"
+                    },
+                    {
+                        code: "AT.DT.1",
+                        description: "Design thinking is a process to solve problems by prioritizing the consumer's needs above all else.",
+                        alignment: "Students prioritize multiple user needs (comfort, functionality, aesthetics, efficiency) and develop design solutions that balance competing requirements.",
+                        coverage: "full"
+                    }
+                ]
+            }
+        };
+
+        function showStandards() {
+            const selector = document.getElementById('stateSelector');
+            const display = document.getElementById('standardsDisplay');
+            const selectedState = selector.value;
+            
+            if (!selectedState) {
+                display.innerHTML = "Please select a state to view aligned standards.";
+                return;
+            }
+            
+            const stateData = standardsData[selectedState];
+            let html = `<div class="standards-title">${stateData.title}</div>`;
+            
+            stateData.standards.forEach(standard => {
+                const coverageClass = `${standard.coverage}-coverage`;
+                const coverageText = standard.coverage.charAt(0).toUpperCase() + standard.coverage.slice(1) + ' Coverage';
+                
+                html += `
+                    <div class="standard-item">
+                        <div class="standard-code">
+                            ${standard.code}
+                            <span class="coverage-badge ${coverageClass}">${coverageText}</span>
+                        </div>
+                        <div class="standard-description">${standard.description}</div>
+                        <div class="alignment-note"><strong>Alignment:</strong> ${standard.alignment}</div>
+                    </div>
+                `;
+            });
+            
+            display.innerHTML = html;
+        }
+    </script>
+</body>
+</html>
